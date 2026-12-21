@@ -14,4 +14,7 @@ fn main() {
         let ok = if valid { out[..] == want[..] } else { out.len == 1 && row == 2 && col == 1 && rc == 1 };
         law(k, valid, rc == 0, ok); k += 1;
     } } } }
+    var qe: u8[>..] = []; format_quoted::encode_q_header("hi_? =", qe);
+    var qd: u8[>..] = []; let qok = format_quoted::decode_q_header(qe[..], qd);
+    law(k, true, qok, qd[..] == "hi_? =" && format_quoted::is_valid_printable("abc=3D1", true));
 }

@@ -1,15 +1,12 @@
-# 邮件可打印编码接口草案
+# format_quoted API
 
-建议导入名为 `format_quoted`。以下为讨论用伪签名，未承诺 K ABI。
+Import as `format_quoted`.
 
-```text
-decode_printable(input, options) -> Result
-quoted_diagnostic(error) -> Diagnostic
+```k
+fn quoted_diagnostic(rc: i64) -> const u8[:]
+fn encode_printable(src: const u8[:], text: bool, out: u8[>..]&)
+fn decode_printable(src: const u8[:], strict: bool, out: u8[>..]&, line: i64&, col: i64&) -> i64
+fn is_valid_printable(src: const u8[:], strict: bool) -> bool
+fn encode_q_header(src: const u8[:], out: u8[>..]&)
+fn decode_q_header(src: const u8[:], out: u8[>..]&) -> bool
 ```
-
-| 契约 | 含义 |
-| --- | --- |
-| 输入 | 交换记录与编码设置，首个夹具使用「为邮件可打印编码构造最小有效交换记录与编码设置，调用 decode_printable。对照组覆盖空列、特殊字符及混合换行」 |
-| 成功 | 返回规范字段或编码文本，可按[验收用例](ACCEPTANCE.md)复核 |
-| 失败 | 保留错误分类和出错上下文。畸形字段返回行列信息 |
-| 生命周期 | 调用方持有输入。跨调用保存的数据须显式复制或转移所有权 |

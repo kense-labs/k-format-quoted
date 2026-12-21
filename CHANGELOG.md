@@ -2,6 +2,14 @@
 
 All notable changes to `k-format-quoted` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- `is_valid_printable`, `encode_q_header`, and `decode_q_header` (RFC 2047 Q-encoding).
+
+### Changed
+- Eliminated intermediate `buf` allocation in `decode_printable` by writing directly to `out` with rollback on error.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
